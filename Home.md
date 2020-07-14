@@ -1,7 +1,12 @@
 Welcome to the MCEditor wiki!
 
-Hello, i found this way to report the following: Windows crashes with memory stuff on release of hundreds of thousands of memory pointers, 
-this here is an alternative. It only consists of 3 memory allocations for a whole 3 dimensional array. Same trick could (maybe) be done with new statement if required. Malloc gets real mem instead of new of heap (virtual mem)...
+Hello, i found this way to report the following: Windows crashes with memory stuff on release of hundreds of thousands of memory pointers, when the variable is release and all the free commands necks windows or so... Same happened before with editor object. Had to set it global. But now its ok with this thingie. Instead of allocating en deallocating tons of pointers, this one reduces to 3 and some pointer calculations. 
+Another trick is to operate through the pointers and vectors in a special sorted way (see code), looking nbt pointers up, and the order of sorting and selecting arrays. When bytes are addressed in same order as their memory allocation, instead of skipping over/through large memory range the processor has to jump instead of burst memory mode. Can speed scrolling through 2d+ arrays a lot. 
+
+This here is an alternative to the allocations. It only consists of 3 memory(!!!) allocations for a whole 3 dimensional array. Same trick could (maybe) be done with new statement if required. Malloc gets real mem instead of new of heap (virtual mem)...
+Ordering tons of small memory locations (256 bytes) instead of 3. One for 1d array for ***, one for 2d array for ** and one for 3d array for *.
+Getting rid of lots of memory allocations like tons of bytes in arrays in nbt files moving them one by one instead of memcpy them all at once.
+
 For usage see: https://github.com/HakkaTjakka/MinecraftWorldEditor
 file: https://github.com/HakkaTjakka/MinecraftWorldEditor/blob/77fd6bbaa0f8408c8777b8db26ac1559cdac59ba/PACMAN_CUBERITE/src/MCEditor/MCEditor.cpp#L33
 
